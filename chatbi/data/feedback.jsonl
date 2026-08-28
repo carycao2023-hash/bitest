@@ -1,0 +1,7 @@
+{"ts": 1787722108.9737058, "trace_id": "ca7afd76d4cb4076", "session_id": "live1", "principal": "", "text": "7月销售额", "verdict": "up", "raw_confidence": 0.75, "calibrated": 1.0}
+{"ts": 1787724675.838343, "trace_id": "d62277c4b0e94738", "session_id": "67c22445-5f75-4393-b717-5883ece29b59", "principal": "u_hq", "text": "我可以问哪些范围的问题", "verdict": "down", "raw_confidence": 0.35, "calibrated": 0.5}
+{"ts": 1787724766.2163556, "trace_id": "8c658e0db06842ab", "session_id": "67c22445-5f75-4393-b717-5883ece29b59", "principal": "u_hq", "text": "华北上个月的订单量、销售额及单均价", "verdict": "down", "raw_confidence": 0.85, "calibrated": 1.0}
+{"ts": 1787724800.3703763, "trace_id": "c72efb7ed137405c", "session_id": "67c22445-5f75-4393-b717-5883ece29b59", "principal": "u_hq", "text": "7月华北销售额", "verdict": "up", "raw_confidence": 0.85, "calibrated": 1.0}
+{"ts": 1787724837.5747166, "trace_id": "878b38723d0e467a", "session_id": "67c22445-5f75-4393-b717-5883ece29b59", "principal": "u_hq", "text": "7月销售额按区域拆一下", "verdict": "down", "raw_confidence": 0.95, "calibrated": 1.0}
+{"ts": 1787724871.8553987, "trace_id": "431b7d80a46440bb", "session_id": "67c22445-5f75-4393-b717-5883ece29b59", "principal": "u_hq", "text": "我可以问哪些范围的问题", "verdict": "down", "raw_confidence": 0.35, "calibrated": 0.5}
+{"ts": 1787724967.8656058, "trace_id": "1431a3d3f5f74528", "session_id": "67c22445-5f75-4393-b717-5883ece29b59", "principal": "u_hq", "text": "我还问了销售额及单均价", "verdict": "down", "raw_confidence": 0.4, "calibrated": 0.833}

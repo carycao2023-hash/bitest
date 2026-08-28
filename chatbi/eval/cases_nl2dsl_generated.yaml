@@ -1,0 +1,2421 @@
+today: '2026-08-25'
+generated: 326
+cases:
+- text: 上个月销售额
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 上个月销售额按区域拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 上个月销售额按渠道拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 上个月销售额按品类拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 上个月GMV
+  expect:
+    metric: gmv
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 上个月GMV按区域拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 上个月GMV按渠道拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 上个月GMV按品类拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 上个月订单量
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 上个月订单量按区域拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 上个月订单量按渠道拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 上个月订单量按品类拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 上个月活跃客户数
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 上个月活跃客户数按区域拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 上个月活跃客户数按渠道拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 上个月活跃客户数按品类拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 上个月收入
+  expect:
+    metric: revenue
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 上个月收入按区域拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 上个月收入按渠道拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 上个月收入按品类拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 上个月成本
+  expect:
+    metric: cost
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 上个月成本按区域拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 上个月成本按渠道拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 上个月成本按品类拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 上个月毛利率
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 上个月毛利率按区域拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 上个月毛利率按渠道拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 上个月毛利率按品类拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 本月销售额
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+- text: 本月销售额按区域拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 本月销售额按渠道拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 本月销售额按品类拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 本月GMV
+  expect:
+    metric: gmv
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+- text: 本月GMV按区域拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 本月GMV按渠道拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 本月GMV按品类拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 本月订单量
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+- text: 本月订单量按区域拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 本月订单量按渠道拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 本月订单量按品类拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 本月活跃客户数
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+- text: 本月活跃客户数按区域拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 本月活跃客户数按渠道拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 本月活跃客户数按品类拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 本月收入
+  expect:
+    metric: revenue
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+- text: 本月收入按区域拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 本月收入按渠道拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 本月收入按品类拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 本月成本
+  expect:
+    metric: cost
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+- text: 本月成本按区域拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 本月成本按渠道拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 本月成本按品类拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 本月毛利率
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+- text: 本月毛利率按区域拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 本月毛利率按渠道拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 本月毛利率按品类拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近3个月销售额
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+- text: 近3个月销售额按区域拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近3个月销售额按渠道拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近3个月销售额按品类拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近3个月GMV
+  expect:
+    metric: gmv
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+- text: 近3个月GMV按区域拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近3个月GMV按渠道拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近3个月GMV按品类拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近3个月订单量
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+- text: 近3个月订单量按区域拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近3个月订单量按渠道拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近3个月订单量按品类拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近3个月活跃客户数
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+- text: 近3个月活跃客户数按区域拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近3个月活跃客户数按渠道拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近3个月活跃客户数按品类拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近3个月收入
+  expect:
+    metric: revenue
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+- text: 近3个月收入按区域拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近3个月收入按渠道拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近3个月收入按品类拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近3个月成本
+  expect:
+    metric: cost
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+- text: 近3个月成本按区域拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近3个月成本按渠道拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近3个月成本按品类拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近3个月毛利率
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+- text: 近3个月毛利率按区域拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近3个月毛利率按渠道拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近3个月毛利率按品类拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近半年销售额
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+- text: 近半年销售额按区域拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近半年销售额按渠道拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近半年销售额按品类拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近半年GMV
+  expect:
+    metric: gmv
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+- text: 近半年GMV按区域拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近半年GMV按渠道拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近半年GMV按品类拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近半年订单量
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+- text: 近半年订单量按区域拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近半年订单量按渠道拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近半年订单量按品类拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近半年活跃客户数
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+- text: 近半年活跃客户数按区域拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近半年活跃客户数按渠道拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近半年活跃客户数按品类拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近半年收入
+  expect:
+    metric: revenue
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+- text: 近半年收入按区域拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近半年收入按渠道拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近半年收入按品类拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近半年成本
+  expect:
+    metric: cost
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+- text: 近半年成本按区域拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近半年成本按渠道拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近半年成本按品类拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近半年毛利率
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+- text: 近半年毛利率按区域拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近半年毛利率按渠道拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近半年毛利率按品类拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 上季度销售额
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+- text: 上季度销售额按区域拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - region
+- text: 上季度销售额按渠道拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - channel
+- text: 上季度销售额按品类拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - category
+- text: 上季度GMV
+  expect:
+    metric: gmv
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+- text: 上季度GMV按区域拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - region
+- text: 上季度GMV按渠道拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - channel
+- text: 上季度GMV按品类拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - category
+- text: 上季度订单量
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+- text: 上季度订单量按区域拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - region
+- text: 上季度订单量按渠道拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - channel
+- text: 上季度订单量按品类拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - category
+- text: 上季度活跃客户数
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+- text: 上季度活跃客户数按区域拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - region
+- text: 上季度活跃客户数按渠道拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - channel
+- text: 上季度活跃客户数按品类拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - category
+- text: 上季度收入
+  expect:
+    metric: revenue
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+- text: 上季度收入按区域拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - region
+- text: 上季度收入按渠道拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - channel
+- text: 上季度收入按品类拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - category
+- text: 上季度成本
+  expect:
+    metric: cost
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+- text: 上季度成本按区域拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - region
+- text: 上季度成本按渠道拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - channel
+- text: 上季度成本按品类拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - category
+- text: 上季度毛利率
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+- text: 上季度毛利率按区域拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - region
+- text: 上季度毛利率按渠道拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - channel
+- text: 上季度毛利率按品类拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+    group_by:
+    - category
+- text: 去年销售额
+  expect:
+    metric: sales_amount
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+- text: 去年销售额按区域拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - region
+- text: 去年销售额按渠道拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - channel
+- text: 去年销售额按品类拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - category
+- text: 去年GMV
+  expect:
+    metric: gmv
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+- text: 去年GMV按区域拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - region
+- text: 去年GMV按渠道拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - channel
+- text: 去年GMV按品类拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - category
+- text: 去年订单量
+  expect:
+    metric: order_cnt
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+- text: 去年订单量按区域拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - region
+- text: 去年订单量按渠道拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - channel
+- text: 去年订单量按品类拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - category
+- text: 去年活跃客户数
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+- text: 去年活跃客户数按区域拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - region
+- text: 去年活跃客户数按渠道拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - channel
+- text: 去年活跃客户数按品类拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - category
+- text: 去年收入
+  expect:
+    metric: revenue
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+- text: 去年收入按区域拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - region
+- text: 去年收入按渠道拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - channel
+- text: 去年收入按品类拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - category
+- text: 去年成本
+  expect:
+    metric: cost
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+- text: 去年成本按区域拆一下
+  expect:
+    metric: cost
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - region
+- text: 去年成本按渠道拆一下
+  expect:
+    metric: cost
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - channel
+- text: 去年成本按品类拆一下
+  expect:
+    metric: cost
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - category
+- text: 去年毛利率
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+- text: 去年毛利率按区域拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - region
+- text: 去年毛利率按渠道拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - channel
+- text: 去年毛利率按品类拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+    group_by:
+    - category
+- text: 7月销售额
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 7月销售额按区域拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 7月销售额按渠道拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 7月销售额按品类拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 7月GMV
+  expect:
+    metric: gmv
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 7月GMV按区域拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 7月GMV按渠道拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 7月GMV按品类拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 7月订单量
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 7月订单量按区域拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 7月订单量按渠道拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 7月订单量按品类拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 7月活跃客户数
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 7月活跃客户数按区域拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 7月活跃客户数按渠道拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 7月活跃客户数按品类拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 7月收入
+  expect:
+    metric: revenue
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 7月收入按区域拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 7月收入按渠道拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 7月收入按品类拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 7月成本
+  expect:
+    metric: cost
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 7月成本按区域拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 7月成本按渠道拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 7月成本按品类拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 7月毛利率
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 7月毛利率按区域拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 7月毛利率按渠道拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 7月毛利率按品类拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 2026年7月销售额
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 2026年7月销售额按区域拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 2026年7月销售额按渠道拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 2026年7月销售额按品类拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 2026年7月GMV
+  expect:
+    metric: gmv
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 2026年7月GMV按区域拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 2026年7月GMV按渠道拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 2026年7月GMV按品类拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 2026年7月订单量
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 2026年7月订单量按区域拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 2026年7月订单量按渠道拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 2026年7月订单量按品类拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 2026年7月活跃客户数
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 2026年7月活跃客户数按区域拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 2026年7月活跃客户数按渠道拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 2026年7月活跃客户数按品类拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 2026年7月收入
+  expect:
+    metric: revenue
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 2026年7月收入按区域拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 2026年7月收入按渠道拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 2026年7月收入按品类拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 2026年7月成本
+  expect:
+    metric: cost
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 2026年7月成本按区域拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 2026年7月成本按渠道拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 2026年7月成本按品类拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 2026年7月毛利率
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 2026年7月毛利率按区域拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - region
+- text: 2026年7月毛利率按渠道拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - channel
+- text: 2026年7月毛利率按品类拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+    group_by:
+    - category
+- text: 双十一销售额
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+- text: 双十一销售额按区域拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - region
+- text: 双十一销售额按渠道拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - channel
+- text: 双十一销售额按品类拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - category
+- text: 双十一GMV
+  expect:
+    metric: gmv
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+- text: 双十一GMV按区域拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - region
+- text: 双十一GMV按渠道拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - channel
+- text: 双十一GMV按品类拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - category
+- text: 双十一订单量
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+- text: 双十一订单量按区域拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - region
+- text: 双十一订单量按渠道拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - channel
+- text: 双十一订单量按品类拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - category
+- text: 双十一活跃客户数
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+- text: 双十一活跃客户数按区域拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - region
+- text: 双十一活跃客户数按渠道拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - channel
+- text: 双十一活跃客户数按品类拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - category
+- text: 双十一收入
+  expect:
+    metric: revenue
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+- text: 双十一收入按区域拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - region
+- text: 双十一收入按渠道拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - channel
+- text: 双十一收入按品类拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - category
+- text: 双十一成本
+  expect:
+    metric: cost
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+- text: 双十一成本按区域拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - region
+- text: 双十一成本按渠道拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - channel
+- text: 双十一成本按品类拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - category
+- text: 双十一毛利率
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+- text: 双十一毛利率按区域拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - region
+- text: 双十一毛利率按渠道拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - channel
+- text: 双十一毛利率按品类拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-11-01'
+    - '2026-11-11'
+    group_by:
+    - category
+- text: 近30天销售额
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+- text: 近30天销售额按区域拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近30天销售额按渠道拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近30天销售额按品类拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近30天GMV
+  expect:
+    metric: gmv
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+- text: 近30天GMV按区域拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近30天GMV按渠道拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近30天GMV按品类拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近30天订单量
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+- text: 近30天订单量按区域拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近30天订单量按渠道拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近30天订单量按品类拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近30天活跃客户数
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+- text: 近30天活跃客户数按区域拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近30天活跃客户数按渠道拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近30天活跃客户数按品类拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近30天收入
+  expect:
+    metric: revenue
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+- text: 近30天收入按区域拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近30天收入按渠道拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近30天收入按品类拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近30天成本
+  expect:
+    metric: cost
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+- text: 近30天成本按区域拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近30天成本按渠道拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近30天成本按品类拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近30天毛利率
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+- text: 近30天毛利率按区域拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近30天毛利率按渠道拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近30天毛利率按品类拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-07-27'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近2周销售额
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+- text: 近2周销售额按区域拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近2周销售额按渠道拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近2周销售额按品类拆一下
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近2周GMV
+  expect:
+    metric: gmv
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+- text: 近2周GMV按区域拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近2周GMV按渠道拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近2周GMV按品类拆一下
+  expect:
+    metric: gmv
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近2周订单量
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+- text: 近2周订单量按区域拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近2周订单量按渠道拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近2周订单量按品类拆一下
+  expect:
+    metric: order_cnt
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近2周活跃客户数
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+- text: 近2周活跃客户数按区域拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近2周活跃客户数按渠道拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近2周活跃客户数按品类拆一下
+  expect:
+    metric: active_customer_cnt
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近2周收入
+  expect:
+    metric: revenue
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+- text: 近2周收入按区域拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近2周收入按渠道拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近2周收入按品类拆一下
+  expect:
+    metric: revenue
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近2周成本
+  expect:
+    metric: cost
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+- text: 近2周成本按区域拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近2周成本按渠道拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近2周成本按品类拆一下
+  expect:
+    metric: cost
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 近2周毛利率
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+- text: 近2周毛利率按区域拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - region
+- text: 近2周毛利率按渠道拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - channel
+- text: 近2周毛利率按品类拆一下
+  expect:
+    metric: gross_margin_rate
+    time:
+    - '2026-08-12'
+    - '2026-08-25'
+    group_by:
+    - category
+- text: 上个月销售金额
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 本月销售金额
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+- text: 近3个月销售金额
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+- text: 近半年销售金额
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+- text: 上季度销售金额
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+- text: 去年销售金额
+  expect:
+    metric: sales_amount
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+- text: 上个月营收
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 本月营收
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+- text: 近3个月营收
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+- text: 近半年营收
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+- text: 上季度营收
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+- text: 去年营收
+  expect:
+    metric: sales_amount
+    time:
+    - '2025-01-01'
+    - '2025-12-31'
+- text: 上个月销售收入
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-07-01'
+    - '2026-07-31'
+- text: 本月销售收入
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-08-01'
+    - '2026-08-25'
+- text: 近3个月销售收入
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-06-01'
+    - '2026-08-25'
+- text: 近半年销售收入
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-03-01'
+    - '2026-08-25'
+- text: 上季度销售收入
+  expect:
+    metric: sales_amount
+    time:
+    - '2026-04-01'
+    - '2026-06-30'
+- text: 去年销售收入
+  expect:
+    metric: sales_amount
+    time:
+    - '2025-01-01'
+    - '2025-12-31'

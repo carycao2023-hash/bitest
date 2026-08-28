@@ -1,0 +1,32 @@
+# 意图识别评测集（run_eval.py 消费）
+# 判定：编排层路由后的 answer.intent 与期望一致
+today: "2026-08-25"
+cases:
+  - text: 上个月销售额
+    expect: {intent: metric_query, metric: sales_amount}
+  - text: 销售额按区域拆一下
+    expect: {intent: metric_query, metric: sales_amount}
+  - text: 7月订单量按渠道看看
+    expect: {intent: metric_query, metric: order_cnt}
+  - text: 销售额近半年走势
+    expect: {intent: trend, metric: sales_amount}
+  - text: 再往下看
+    expect: {intent: drill_down}
+  - text: 为什么销售额跌了
+    expect: {intent: root_cause}
+  - text: 华东和华北哪个好
+    expect: {intent: compare}
+  - text: 下个月能完成目标吗
+    expect: {intent: forecast}
+  - text: GMV是什么口径
+    expect: {intent: open_qa}
+  - text: 帮我写个周报
+    expect: {intent: out_of_scope}
+  - text: 你可以做什么
+    expect: {intent: help}
+  - text: 我还可以怎么追问
+    expect: {intent: help}
+  - text: 我可以问哪些范围的问题
+    expect: {intent: help}
+  - text: 华东含哪些城市
+    expect: {intent: dim_list}

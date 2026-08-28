@@ -1,0 +1,19 @@
+# NL→槽位评测集：NLU 槽位与期望逐项比对（时间/过滤/分组/指标）
+today: "2026-08-25"
+cases:
+  - text: 7月销售额按区域拆一下
+    expect: {metric: sales_amount, group_by: [region], time: ["2026-07-01", "2026-07-31"]}
+  - text: 上个月订单量
+    expect: {metric: order_cnt, time: ["2026-07-01", "2026-07-31"]}
+  - text: 华东销售额
+    expect: {metric: sales_amount, filters: [{dim: region, value: 华东}]}
+  - text: 2026年7月GMV
+    expect: {metric: gmv, time: ["2026-07-01", "2026-07-31"]}
+  - text: 双十一销售额
+    expect: {metric: sales_amount, time: ["2026-11-01", "2026-11-11"]}
+  - text: 近3个月销售额走势
+    expect: {metric: sales_amount, time: ["2026-06-01", "2026-08-25"]}
+  - text: 线上渠道收入
+    expect: {metric: revenue, filters: [{dim: channel, value: 线上}]}
+  - text: 上半年销售额
+    expect: {metric: sales_amount, time: ["2026-01-01", "2026-06-30"]}

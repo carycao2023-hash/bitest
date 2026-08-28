@@ -1,0 +1,7 @@
+.env
+__pycache__/
+.pytest_cache/
+chatbi/.test_tmp/
+chatbi/data/traces.jsonl
+chatbi/data/audit.jsonl
+chatbi/eval/calibration_llm.json

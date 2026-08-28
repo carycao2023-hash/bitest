@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>语义层管理台 · ChatBI</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --line:#e3e6ea; --text:#1c2128; --sub:#6a737d;
+          --blue:#2563eb; --red:#dc2626; --green:#16a34a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+         background:var(--bg); color:var(--text); font-size:14px; }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:10px 20px;
+           display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; }
+  .tag { font-size:11px; color:var(--sub); border:1px solid var(--line);
+         border-radius:10px; padding:2px 8px; }
+  main { max-width:1080px; margin:0 auto; padding:16px; }
+  table { border-collapse:collapse; width:100%; background:var(--card); font-size:13px; }
+  th,td { border:1px solid var(--line); padding:5px 9px; text-align:left; }
+  th { background:#f0f2f5; }
+  button { font-size:13px; padding:5px 12px; border:1px solid var(--line);
+           border-radius:6px; background:#fff; cursor:pointer; }
+  .primary { background:var(--blue); color:#fff; border:none; }
+  input,select,textarea { font-size:13px; padding:6px 8px; border:1px solid var(--line);
+           border-radius:6px; width:100%; font-family:inherit; }
+  label { display:block; font-size:12px; color:var(--sub); margin:8px 0 2px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:10px;
+           padding:14px 16px; margin-top:14px; }
+  .banner { border-radius:8px; padding:8px 12px; margin-top:12px; display:none; }
+  .banner.ok { display:block; background:#ecfdf3; border:1px solid var(--green); }
+  .banner.err { display:block; background:#fef2f2; border:1px solid var(--red); }
+  .hint { color:var(--sub); font-size:12px; }
+  code { background:#f0f2f5; border-radius:4px; padding:0 4px; font-size:12px; }
+  a { color:var(--blue); text-decoration:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>语义层管理台</h1>
+  <span class="tag" id="version">加载中…</span>
+  <a href="/">← 返回问答</a>
+  <span style="margin-left:auto" class="hint">
+    管理员令牌 <input id="token" type="password" style="width:180px" placeholder="CHATBI_ADMIN_TOKEN（未设置可留空）">
+  </span>
+</header>
+<main>
+  <div class="panel">
+    <b>指标（口径自助维护）</b>
+    <button class="primary" style="float:right" onclick="editMetric(null)">＋ 新增指标</button>
+    <div style="overflow-x:auto"><table id="metricTable"></table></div>
+    <p class="hint">保存会做完整元模型校验（与生产加载同一条路径）+ 表达式列探测，失败不落盘；
+      每次保存前自动备份至 <code>data/domain_backups/</code>。注意：保存会丢失 YAML 注释。
+      RLS/ACL 不开放界面编辑，请直接修改 YAML。</p>
+  </div>
+
+  <div class="panel" id="editor" style="display:none">
+    <b id="editorTitle">编辑指标</b>
+    <div class="grid">
+      <div><label>指标名（蛇形，保存后不可改）</label><input id="f_name"></div>
+      <div><label>显示名 *</label><input id="f_display"></div>
+      <div><label>表达式 *（如 SUM(pay_amount)）</label><input id="f_expr"></div>
+      <div><label>模型 *</label><select id="f_model"></select></div>
+      <div><label>同义词（逗号分隔）</label><input id="f_synonyms"></div>
+      <div><label>单位</label><input id="f_unit"></div>
+      <div><label>敏感度</label><select id="f_sens">
+        <option value="internal">internal</option>
+        <option value="confidential">confidential</option></select></div>
+      <div><label>状态</label><select id="f_status">
+        <option value="published">published</option>
+        <option value="deprecated">deprecated</option></select></div>
+      <div><label>负责人</label><input id="f_owner"></div>
+      <div><label>口径内过滤（每行一条，如 order_status = 'paid'）</label>
+        <input id="f_filters" placeholder="可选"></div>
+    </div>
+    <label>口径描述</label><textarea id="f_desc" rows="2"></textarea>
+    <label>LLM 提示（帮助模型区分相近指标）</label><textarea id="f_hint" rows="2"></textarea>
+    <div style="margin-top:12px">
+      <button class="primary" onclick="saveMetric()">保存</button>
+      <button onclick="hideEditor()">取消</button>
+    </div>
+  </div>
+  <div class="banner" id="banner"></div>
+
+  <div class="panel">
+    <b>维度（只读）</b>
+    <table id="dimTable"></table>
+  </div>
+</main>
+<script>
+let DOMAIN = null;
+function esc(s) { const d = document.createElement("div"); d.textContent = s ?? ""; return d.innerHTML; }
+function banner(cls, msg) {
+  const b = document.getElementById("banner");
+  b.className = "banner " + cls; b.textContent = msg;
+  if (cls === "ok") setTimeout(() => b.className = "banner", 6000);
+}
+async function loadDomain() {
+  DOMAIN = await (await fetch("/api/domain")).json();
+  document.getElementById("version").textContent = "语义层版本 " + DOMAIN.version_tag;
+  const mt = document.getElementById("metricTable");
+  mt.innerHTML = "<tr><th>显示名</th><th>名称</th><th>表达式</th><th>模型</th>"
+    + "<th>敏感度</th><th>状态</th><th>v</th><th>负责人</th><th></th></tr>"
+    + DOMAIN.metrics.map((m, i) => `<tr>
+      <td>${esc(m.display_name)}</td><td><code>${esc(m.name)}</code></td>
+      <td><code>${esc(m.expr)}</code></td><td>${esc(m.model)}</td>
+      <td>${esc(m.sensitivity)}</td><td>${esc(m.status)}</td>
+      <td>${m.version}</td><td>${esc(m.owner)}</td>
+      <td><button onclick="editMetric(${i})">编辑</button></td></tr>`).join("");
+  const sel = document.getElementById("f_model");
+  sel.innerHTML = DOMAIN.models.map(m => `<option value="${m.name}">${m.display_name}</option>`).join("");
+  document.getElementById("dimTable").innerHTML =
+    "<tr><th>名称</th><th>显示名</th><th>类型</th><th>状态</th></tr>"
+    + DOMAIN.dimensions.map(d => `<tr><td><code>${esc(d.name)}</code></td>
+      <td>${esc(d.display_name)}</td><td>${esc(d.type)}</td><td>${esc(d.status)}</td></tr>`).join("");
+}
+function hideEditor() { document.getElementById("editor").style.display = "none"; }
+function editMetric(idx) {
+  const m = idx === null ? null : DOMAIN.metrics[idx];
+  document.getElementById("editorTitle").textContent = m ? "编辑指标 " + m.name : "新增指标";
+  const set = (id, v) => document.getElementById(id).value = v ?? "";
+  set("f_name", m ? m.name : ""); set("f_display", m ? m.display_name : "");
+  set("f_expr", m ? m.expr : ""); set("f_model", m ? m.model : "");
+  set("f_synonyms", m ? m.synonyms.join(", ") : ""); set("f_unit", m ? m.unit : "");
+  set("f_sens", m ? m.sensitivity : "internal"); set("f_status", m ? m.status : "published");
+  set("f_owner", m ? m.owner : ""); set("f_filters", m ? m.filters.join("\n") : "");
+  set("f_desc", m ? m.description : ""); set("f_hint", m ? m.llm_hint : "");
+  document.getElementById("f_name").readOnly = !!m;
+  document.getElementById("editor").style.display = "block";
+  document.getElementById("editor").scrollIntoView({behavior:"smooth"});
+}
+async function saveMetric() {
+  const get = id => document.getElementById(id).value;
+  const body = {name: get("f_name").trim(), display_name: get("f_display").trim(),
+    expr: get("f_expr").trim(), model: get("f_model"),
+    synonyms: get("f_synonyms"), unit: get("f_unit").trim(),
+    sensitivity: get("f_sens"), status: get("f_status"),
+    owner: get("f_owner").trim(),
+    filters: get("f_filters").split("\n").map(x => x.trim()).filter(Boolean),
+    description: get("f_desc").trim(), llm_hint: get("f_hint").trim()};
+  const res = await fetch("/api/domain/metric", {method:"POST",
+    headers:{"Content-Type":"application/json",
+             "X-Admin-Token": document.getElementById("token").value},
+    body: JSON.stringify(body)});
+  const out = await res.json();
+  if (!res.ok) { banner("err", "保存失败：" + (out.message || out.error)); return; }
+  banner("ok", `已保存，语义层版本 → ${out.version_tag}（备份：${out.backup}）。热更新已生效。`);
+  hideEditor();
+  loadDomain();
+}
+loadDomain();
+</script>
+</body>
+</html>

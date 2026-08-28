@@ -1,0 +1,238 @@
+# 销售域语义层定义（对齐方案 §3.1/§3.2 元模型，v2.0 基线）
+# 所有对象带 owner/version/status；LLM 注入前须经权限裁剪（§3.4）。
+
+domain: sales
+display_name: 销售域
+
+defaults:
+  timezone: Asia/Shanghai
+  calendar: natural          # natural / fiscal（fiscal 待 P1 实现）
+  week_start: monday
+  default_time_range: last_3_months
+  number_format: "#,##0.00"
+
+models:
+  - name: dwd_order_detail
+    display_name: 订单明细
+    table: dwd_order_detail
+    primary_key: order_id
+    time_column: pay_date
+    stats: {row_count: 60000}
+    joins:
+      - target: dwd_promo_detail
+        "on": {left: order_id, right: order_id}   # 加引号：YAML 1.1 将裸 on 解析为布尔值
+        relation: N:M          # 一单可多活动：聚合度量经此 Join 会 fan-out（#3）
+  - name: dwd_promo_detail
+    display_name: 促销活动明细
+    table: dwd_promo_detail
+    primary_key: [order_id, promo_name]
+    stats: {row_count: 26000}
+
+dimensions:
+  - name: region
+    display_name: 区域
+    model: dwd_order_detail
+    column: region
+    type: enum
+    synonyms: [大区, 地区, 区域名称]
+    hierarchy: [region, province, city]
+    sample_values: [华东, 华南, 华北, 西南]
+    attributable: true
+  - name: province
+    display_name: 省份
+    model: dwd_order_detail
+    column: province
+    type: enum
+    level_of: region
+    sample_values: [上海, 江苏, 浙江, 广东, 福建, 北京, 河北, 四川, 重庆]
+    value_mapping:
+      江浙沪: [上海, 江苏, 浙江]
+    attributable: true
+  - name: city
+    display_name: 城市
+    model: dwd_order_detail
+    column: city
+    type: enum
+    level_of: region
+    sample_values: [上海, 南京, 苏州, 杭州, 宁波, 广州, 深圳, 福州, 厦门, 北京, 石家庄, 唐山, 成都, 重庆]
+  - name: category
+    display_name: 品类
+    model: dwd_order_detail
+    column: category
+    type: enum
+    synonyms: [类目, 品类名称]
+    hierarchy: [category, brand]
+    sample_values: [手机, 电脑, 配件]
+    attributable: true
+  - name: brand
+    display_name: 品牌
+    model: dwd_order_detail
+    column: brand
+    type: enum
+    level_of: category
+    sample_values: [品牌A, 品牌B, 品牌C]
+    attributable: true
+  - name: channel
+    display_name: 渠道
+    model: dwd_order_detail
+    column: channel
+    type: enum
+    sample_values: [线上, 线下, 分销]
+  - name: promo_name
+    display_name: 促销活动
+    model: dwd_promo_detail
+    column: promo_name
+    type: enum
+    sample_values: [满减, 秒杀, 直播专享]
+  - name: pay_date
+    display_name: 支付日期
+    model: dwd_order_detail
+    column: pay_date
+    type: time
+    grains: [day, week, month]
+
+metrics:
+  - name: sales_amount
+    display_name: 销售额
+    type: atomic
+    model: dwd_order_detail
+    expr: SUM(pay_amount)
+    filters: ["order_status = 'paid'", "is_refund = 0"]
+    synonyms: [销售金额, 营收, 销售收入]
+    description: 已支付订单的商品实付金额合计，不含运费与退款，单位：元。
+    llm_hint: 注意与 GMV 区分：GMV 含未支付与退款订单；用户说"营收"时默认指本指标。
+    unit: 元
+    format: "#,##0.00"
+    default_time_dim: pay_date
+    owner: zhangsan@corp.com
+    version: 1
+    status: published
+    certified: true
+    sensitivity: internal
+  - name: gmv
+    display_name: GMV
+    type: atomic
+    model: dwd_order_detail
+    expr: SUM(pay_amount)
+    filters: []
+    description: 下单口径成交额，含未支付与退款订单。
+    unit: 元
+    default_time_dim: pay_date
+    owner: zhangsan@corp.com
+    version: 1
+    status: published
+    sensitivity: internal
+  - name: order_cnt
+    display_name: 订单量
+    type: atomic
+    model: dwd_order_detail
+    expr: COUNT(order_id)
+    filters: ["order_status = 'paid'", "is_refund = 0"]
+    unit: 单
+    format: "#,##0"
+    default_time_dim: pay_date
+    owner: zhangsan@corp.com
+    version: 1
+    status: published
+    sensitivity: internal
+  - name: aov
+    display_name: 单均价
+    type: composite
+    model: dwd_order_detail
+    expr: "SAFE_DIVIDE( {sales_amount}, {order_cnt} )"
+    non_additive: true
+    synonyms: [客单价, 平均订单金额, 单均金额]
+    description: 销售额除以订单量，即平均每单实付金额，单位：元。
+    llm_hint: 用户说"单均价/客单价/每单多少钱"时指本指标；分母为已支付订单量，勿与 GMV 混用。
+    unit: 元
+    format: "#,##0.00"
+    default_time_dim: pay_date
+    owner: zhangsan@corp.com
+    version: 1
+    status: published
+    certified: true
+    sensitivity: internal
+  - name: active_customer_cnt
+    display_name: 活跃客户数
+    type: atomic
+    model: dwd_order_detail
+    expr: COUNT(DISTINCT customer_id)
+    filters: ["order_status = 'paid'", "is_refund = 0"]
+    non_additive: true
+    reaggregation: from_detail    # 禁止跨分区加总，必须回明细重算（§3.2）
+    unit: 人
+    default_time_dim: pay_date
+    owner: zhangsan@corp.com
+    version: 1
+    status: published
+    sensitivity: internal
+  - name: revenue
+    display_name: 收入
+    type: atomic
+    model: dwd_order_detail
+    expr: SUM(pay_amount)
+    filters: ["order_status = 'paid'", "is_refund = 0"]
+    unit: 元
+    default_time_dim: pay_date
+    owner: lisi@corp.com
+    version: 1
+    status: published
+    sensitivity: internal
+  - name: cost
+    display_name: 成本
+    type: atomic
+    model: dwd_order_detail
+    expr: SUM(cost_amount)
+    filters: ["order_status = 'paid'", "is_refund = 0"]
+    unit: 元
+    default_time_dim: pay_date
+    owner: lisi@corp.com
+    version: 1
+    status: published
+    sensitivity: confidential     # 敏感：复合指标经表达式传播（§6.1）
+  - name: gross_margin_rate
+    display_name: 毛利率
+    type: composite
+    model: dwd_order_detail
+    expr: "SAFE_DIVIDE( {revenue} - {cost}, {revenue} )"
+    non_additive: true
+    unit: "%"
+    format: "0.00%"
+    default_time_dim: pay_date
+    owner: lisi@corp.com
+    version: 1
+    status: published
+    sensitivity: confidential     # 依赖敏感列，敏感度为依赖上确界
+
+calc_templates:
+  - name: yoy
+    display_name: 同比
+    synonyms: [同比增长, 比去年同期]
+    shift: -1y
+    format: "0.00%"
+
+glossary:
+  - term: 双十一
+    resolve_to: {type: time_range, value: ["{year}-11-01", "{year}-11-11"]}
+
+# RLS 策略（与语义层解耦，§6.1）：结构化谓词保证参数化绑定（第二轮 #2）
+rls_policies:
+  model: dwd_order_detail
+  rules:
+    - principal: role:regional_manager
+      predicate: {column: region, op: IN, var: user.regions}
+    - principal: role:hq_analyst
+      predicate: "1=1"
+  default: deny
+
+# 资产级访问控制（§6.1 资产权限）：clearance 不足则资产在召回与校验期均不可见
+asset_acl:
+  clearance_levels: [internal, confidential]
+  rules:
+    - principal: role:finance
+      clearance: confidential
+    - principal: role:regional_manager
+      clearance: internal
+    - principal: role:hq_analyst
+      clearance: internal
+  default_clearance: internal
